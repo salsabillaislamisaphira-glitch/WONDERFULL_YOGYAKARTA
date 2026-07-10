@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Katalog Wisata Yogyakarta — Temukan 6+ destinasi ikonik dari berbagai wilayah Daerah Istimewa Yogyakarta." />
+  <title>Destinasi Wisata — Wonderful Yogyakarta</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-wonderjogja fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <span style="font-size:1.5rem;"></span>
+      <span class="navbar-brand-text">Wonderful <span>Yogyakarta</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Beranda</a></li>
+        <li class="nav-item"><a class="nav-link active" href="destinasi.html"><i class="bi bi-map me-1"></i>Destinasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="paket-wisata.html"><i class="bi bi-bag-check me-1"></i>Paket Wisata</a></li>
+        <li class="nav-item"><a class="nav-link" href="galeri-video.html"><i class="bi bi-camera-video me-1"></i>Galeri Video</a></li>
+        <li class="nav-item"><a class="nav-link" href="kontak.html"><i class="bi bi-envelope me-1"></i>Kontak</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<section class="hero-page hero-page-bg-destinasi">
+  <div class="container">
+    <div class="hero-page-content"><br>
+      <span class="section-tag">✦ Jelajahi Yogyakarta</span>
+      <h1 class="hero-title mt-2" style="font-size: clamp(2rem, 5vw, 3.8rem);">
+        Katalog Destinasi<br /><em>Wisata Yogyakarta</em>
+      </h1>
+      <p style="color:rgba(255,255,255,0.85); font-size:1rem; max-width:520px; line-height:1.75; margin-top:0.8rem;">
+        Dari kompleks candi bersejarah hingga pantai eksotis, dari tebing dramatis hingga gua yang menakjubkan — temukan destinasi impian Anda.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="breadcrumb-wrap">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+        <li class="breadcrumb-item active">Destinasi Wisata</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+
+<section class="section-padding bg-krem">
+  <div class="container">
+    <div class="search-wrap">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <label style="font-size:0.8rem; font-weight:700; color:var(--teks-muda); letter-spacing:0.5px; text-transform:uppercase; margin-bottom:0.5rem; display:block;">
+            <i class="bi bi-search me-1"></i> Cari Destinasi
+          </label>
+          <input
+            type="text"
+            id="searchDestinasiInput"
+            placeholder="Ketik nama destinasi, wilayah, atau kategori... (contoh: pantai, candi, Bantul)"
+            autocomplete="off"
+          />
+        </div>
+        <div class="col-lg-6">
+          <label style="font-size:0.8rem; font-weight:700; color:var(--teks-muda); letter-spacing:0.5px; text-transform:uppercase; margin-bottom:0.5rem; display:block;">
+            <i class="bi bi-funnel me-1"></i> Filter Kategori
+          </label>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="filter-btn active" data-filter="semua"> Semua</button>
+            <button class="filter-btn" data-filter="sejarah">Warisan Budaya</button>
+            <button class="filter-btn" data-filter="alam"> Alam</button>
+            <button class="filter-btn" data-filter="pantai"> Pantai</button>
+            <button class="filter-btn" data-filter="goa"> Goa</button>
+            <button class="filter-btn" data-filter="hutan"> Hutan</button>
+            <button class="filter-btn" data-filter="hutan"> Edukasi</button>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3 pt-3" style="border-top: 1px solid rgba(201,168,76,0.15);">
+        <span id="resultCount" style="font-size:0.82rem; font-weight:600; color:var(--gold-dark);">
+        </span>
+      </div>
+    </div>
+
+    
+    <div id="noResultMsg" class="no-result-msg" style="display:none;">
+      <div style="font-size:3rem; margin-bottom:1rem;">🔍</div>
+      <h5 style="color:var(--cokelat); font-weight:700;">Destinasi Tidak Ditemukan</h5>
+      <p style="font-size:0.9rem;">Coba kata kunci lain atau ubah filter kategori Anda.</p>
+      <button class="filter-btn active mt-2" onclick="document.getElementById('searchDestinasiInput').value=''; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); document.querySelector('.filter-btn[data-filter=semua]').classList.add('active'); document.getElementById('searchDestinasiInput').dispatchEvent(new Event('input'));">
+        Reset Pencarian
+      </button>
+    </div>
+
+    
+    <div class="row g-4" id="destinasiGrid">
+      <div class="col-md-6 col-lg-4 destinasi-card-item"
+           data-judul="Candi Prambanan"
+           data-desc="Kompleks candi Hindu terbesar di Indonesia, mahakarya abad ke-9 UNESCO. Sembilan candi utama yang menjulang tinggi dipersembahkan untuk Trimurti: Brahma, Wisnu, dan Siwa."
+           data-kategori="sejarah"
+           data-wilayah="sleman">
+        <div class="destinasi-card">
+          <div class="destinasi-card-img-wrap">
+            <img src="ASSET/prambanan.jpg"
+                 alt="Candi Prambanan" loading="lazy" />
+            <a href="https://maps.app.goo.gl/fgjByM4DbhtY96YXA?g_st=ic"
+               target="_blank"
+              style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">
+                    📍 Sleman
+                </span>
+            </a>
+            <span class="badge-kategori"> Warisan Budaya</span>
+          </div>
+          <div class="destinasi-card-body">
+            <h5>Candi Prambanan</h5>
+            <p>Kompleks candi Hindu terbesar di Indonesia, mahakarya abad ke-9 yang diakui UNESCO. Sembilan candi utama yang menjulang tinggi dipersembahkan untuk Trimurti: Brahma, Wisnu, dan Siwa. Setiap detail relief di dindingnya menceritakan kisah epik Ramayana yang memukau.</p>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-star-fill text-warning"></i> 4.9 / 5.0</span>
+              <span><i class="bi bi-geo-alt"></i> 17 km dari Pusat Kota</span>
+            </div>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-clock"></i> Buka 06.00–17.30 WIB</span>
+              <span><i class="bi bi-ticket"></i> Rp 50.000–Rp 350.000</span>
+            </div>
+            <a href="kontak.html" class="btn-gold d-block text-center mt-2" style="font-size:0.82rem; padding:0.55rem 1rem;">
+              Tanyakan Paket <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 destinasi-card-item"
+           data-judul="Pantai Parangtritis"
+           data-desc="Pantai Laut Selatan yang paling terkenal di Yogyakarta, dikelilingi legenda Nyi Roro Kidul dan pemandangan sunset yang dramatis di atas hamparan pasir abu gelap."
+           data-kategori="pantai"
+           data-wilayah="bantul">
+        <div class="destinasi-card">
+          <div class="destinasi-card-img-wrap">
+            <img src="ASSET/pantai parangtritis.jpg"
+                 alt="Pantai Parangtritis" loading="lazy" />
+            <a href="https://maps.app.goo.gl/cjSpmXwjVYV6zJEs8?g_st=ic"
+               target="_blank"
+                style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">
+                    📍 Bantul
+                </span>
+                <span class="badge-kategori">Alam </span>
+            </a>
+          </div>
+          <div class="destinasi-card-body">
+            <h5>Pantai Parangtritis</h5>
+            <p>Pantai Laut Selatan paling legendaris di Yogyakarta. Ombak besar yang bertenaga, gumuk pasir (sand dunes) yang langka di Asia Tenggara, dan sunset yang dramatis membuatnya menjadi salah satu destinasi paling ikonik di Pulau Jawa.</p>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-star-fill text-warning"></i> 4.7 / 5.0</span>
+              <span><i class="bi bi-geo-alt"></i> 27 km dari Pusat Kota</span>
+            </div>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-clock"></i> Buka 24 Jam</span>
+              <span><i class="bi bi-ticket"></i> Rp 10.000</span>
+            </div>
+            <a href="kontak.html" class="btn-gold d-block text-center mt-2" style="font-size:0.82rem; padding:0.55rem 1rem;">
+              Tanyakan Paket <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 destinasi-card-item"
+     data-judul="Tebing Breksi"
+     data-desc="Bekas tambang batu alam yang bertransformasi menjadi destinasi wisata unik berupa tebing-tebing batu putih berukir motif wayang dan tokoh pewayangan yang menakjubkan."
+     data-kategori="alam"
+     data-wilayah="sleman">
+
+    <div class="destinasi-card">
+        <div class="destinasi-card-img-wrap">
+            <img src="ASSET/tebing breksi (1).jpg"
+                 alt="Tebing Breksi"
+                 loading="lazy" />
+
+            <a href="https://maps.app.goo.gl/XNZpiwGUFPgPmqZA9?g_st=ic"
+               target="_blank"
+                style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">
+                    📍 Sleman
+                </span>
+            </a>
+
+            <span class="badge-kategori"> Alam</span>
+        </div>
+
+        <div class="destinasi-card-body">
+            <h5>Tebing Breksi</h5>
+
+            <p>
+                Bekas tambang batu alam yang bertransformasi luar biasa menjadi
+                destinasi wisata unik. Tebing-tebing batu putih raksasa yang
+                diukir dengan motif wayang dan relief budaya Jawa membentuk
+                sebuah galeri seni raksasa yang menakjubkan di bawah terik
+                matahari.
+            </p>
+
+            <div class="destinasi-meta">
+                <span>
+                    <i class="bi bi-star-fill text-warning"></i>
+                    4.6 / 5.0
+                </span>
+
+                <span>
+                    <i class="bi bi-geo-alt"></i>
+                    18 km dari Pusat Kota
+                </span>
+            </div>
+
+            <div class="destinasi-meta">
+                <span>
+                    <i class="bi bi-clock"></i>
+                    Buka 06.00–18.00 WIB
+                </span>
+
+                <span>
+                    <i class="bi bi-ticket"></i>
+                    Rp 10.000
+                </span>
+            </div>
+
+            <a href="kontak.html"
+               class="btn-gold d-block text-center mt-2"
+               style="font-size:0.82rem; padding:0.55rem 1rem;">
+                Tanyakan Paket
+                <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+</div>
+      <div class="col-md-6 col-lg-4 destinasi-card-item"
+           data-judul="Keraton Ngayogyakarta Hadiningrat"
+           data-desc="Istana Kesultanan Ngayogyakarta yang masih berdiri kokoh dan aktif sebagai pusat budaya Jawa. Museum hidup yang menyimpan ribuan koleksi benda bersejarah keraton."
+           data-kategori="sejarah"
+           data-wilayah="kota jogja">
+        <div class="destinasi-card">
+          <div class="destinasi-card-iWarisan Budayamg-wrap">
+            <img src="ASSET/kraton yogyakarta (1).jpg"
+                 alt="Keraton Yogyakarta" loading="lazy" />
+            <a href="https://maps.app.goo.gl/uD6oqKwtviWvHSAg9?g_st=ic"
+               target="_blank"
+               style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">
+                    📍 Kota jogja
+                </span>
+              </a>
+            <span class="badge-kategori"> Warisan Budaya</span>
+          </div>
+          <div class="destinasi-card-body">
+            <h5>Keraton Ngayogyakarta</h5>
+            <p>Istana Kesultanan Ngayogyakarta yang masih berdiri kokoh sejak 1755 dan aktif sebagai pusat kebudayaan Jawa hingga hari ini. Di sini Anda dapat menyaksikan pertunjukan gamelan, tari Bedaya, dan menelusuri koleksi ribuan benda pusaka keraton yang tak ternilai harganya.</p>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-star-fill text-warning"></i> 4.8 / 5.0</span>
+              <span><i class="bi bi-geo-alt"></i> Pusat Kota Jogja</span>
+            </div>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-clock"></i> Buka 08.30–14.00 WIB</span>
+              <span><i class="bi bi-ticket"></i> Rp 15.000 (Domestik)</span>
+            </div>
+            <a href="kontak.html" class="btn-gold d-block text-center mt-2" style="font-size:0.82rem; padding:0.55rem 1rem;">
+              Tanyakan Paket <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 destinasi-card-item"
+           data-judul="Goa Pindul"
+           data-desc="Destinasi cave tubing paling populer di Yogyakarta. Mengapung di atas ban dalam menembus perut bumi, melewati goa batu gamping yang diterangi cahaya matahari magis."
+           data-kategori="goa"
+           data-wilayah="gunungkidul">
+        <div class="destinasi-card">
+          <div class="destinasi-card-img-wrap">
+            <img src="ASSET/Pindul (1).jpg"
+                 alt="Goa Pindul Gunungkidul" loading="lazy" />
+            <a href="https://maps.app.goo.gl/KQVcfA5aDSeMGno2A?g_st=ic"
+               target="_blank"
+               style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">📍 Gunungkidul</span>
+            <span class="badge-kategori"> Goa</span></a>
+          </div>
+          <div class="destinasi-card-body">
+            <h5>Goa Pindul</h5>
+            <p>Destinasi cave tubing paling populer di Yogyakarta! Mengapung di atas ban dalam melintasi perut bumi sepanjang 350 meter, melewati goa batu gamping dengan stalaktit dan stalagmit, serta kolam cahaya magis yang menembus langit-langit goa yang menawan.</p>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-star-fill text-warning"></i> 4.8 / 5.0</span>
+              <span><i class="bi bi-geo-alt"></i> 45 km dari Pusat Kota</span>
+            </div>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-clock"></i> Buka 07.00–17.00 WIB</span>
+              <span><i class="bi bi-ticket"></i> Rp 60.000–Rp 80.000</span>
+            </div>
+            <a href="kontak.html" class="btn-gold d-block text-center mt-2" style="font-size:0.82rem; padding:0.55rem 1rem;">
+              Tanyakan Paket <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 destinasi-card-item"
+           data-judul="Kalibiru National Park"
+           data-desc="Kawasan wisata alam perbukitan dengan platform foto ikonik di atas pohon yang menawarkan view panoramik luar biasa ke arah Waduk Sermo dan pantai selatan Yogyakarta."
+           data-kategori="hutan"
+           data-wilayah="kulon progo">
+        <div class="destinasi-card">
+          <div class="destinasi-card-img-wrap">
+            <img src="ASSET/kalibiru.jpg"
+                 alt="Kalibiru Kulon Progo" loading="lazy" />
+            <a href="https://maps.app.goo.gl/SqSrrDR1G7vPDgQL6?g_st=ic"
+               target="_blank"
+                 style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">📍 Kulon Progo</span>
+            <span class="badge-kategori"> Hutan</span>
+          </a>
+          </div>
+          <div class="destinasi-card-body">
+            <h5>Kalibiru National Park</h5>
+            <p>Destinasi wisata alam di ketinggian 450 mdpl di perbukitan Menoreh. Platform foto ikonik di atas pohon pinus tinggi menawarkan pemandangan panoramik yang luar biasa ke arah Waduk Sermo dan hamparan hijau pegunungan yang membentang sampai ke cakrawala.</p>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-star-fill text-warning"></i> 4.7 / 5.0</span>
+              <span><i class="bi bi-geo-alt"></i> 40 km dari Pusat Kota</span>
+            </div>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-clock"></i> Buka 06.00–18.00 WIB</span>
+              <span><i class="bi bi-ticket"></i> Rp 10.000 + Rp 20.000/foto</span>
+            </div>
+            <a href="kontak.html" class="btn-gold d-block text-center mt-2" style="font-size:0.82rem; padding:0.55rem 1rem;">
+              Tanyakan Paket <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 destinasi-card-item"
+           data-judul="Hutan Pinus Mangunan"
+           data-desc="Kawasan hutan pinus pegunungan yang menawarkan suasana sejuk dramatis dengan cahaya matahari yang menembus celah-celah pohon pinus tinggi, surga bagi para fotografer."
+           data-kategori="hutan"
+           data-wilayah="bantul">
+        <div class="destinasi-card">
+          <div class="destinasi-card-img-wrap">
+            <img src="ASSET/Hutan Pinus Mangunan (1).jpg"
+                 alt="Hutan Pinus Mangunan" loading="lazy"
+                 style="object-position: center 30%;" />
+            <a href="https://maps.app.goo.gl/K9tizP99oLbEA1Pe9?g_st=ic" target="_blank"
+                 style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">📍 Bantul</span>
+            <span class="badge-kategori"> Hutan</span></a>
+          </div>
+          <div class="destinasi-card-body">
+            <h5>Hutan Pinus Mangunan</h5>
+            <p>Kawasan wisata alam di perbukitan Dlingo, Bantul. Hutan pinus yang rindang dengan cahaya matahari pagi yang menerobos celah-celah pohon menciptakan suasana magis yang selalu memanjakan mata. Dilengkapi gardu pandang, spot foto estetik, dan udara segar pegunungan.</p>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-star-fill text-warning"></i> 4.6 / 5.0</span>
+              <span><i class="bi bi-geo-alt"></i> 25 km dari Pusat Kota</span>
+            </div>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-clock"></i> Buka 06.00–18.00 WIB</span>
+              <span><i class="bi bi-ticket"></i> Rp 5.000</span>
+            </div>
+            <a href="kontak.html" class="btn-gold d-block text-center mt-2" style="font-size:0.82rem; padding:0.55rem 1rem;">
+              Tanyakan Paket <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 destinasi-card-item"
+           data-judul="Pantai Indrayanti"
+           data-desc="Pantai berpasir putih bersih dengan air jernih toska di pesisir selatan Gunungkidul, jauh lebih tenang dan bersih dibanding pantai wisata populer lainnya di Yogyakarta."
+           data-kategori="pantai"
+           data-wilayah="gunungkidul">
+        <div class="destinasi-card">
+          <div class="destinasi-card-img-wrap">
+            <img src="ASSET/indrayanti (1).jpg"
+                 alt="Pantai Indrayanti" loading="lazy" />
+            <a href="https://maps.google.com?q=Indrayanti%20Beach,%20Special%20Region%20of%20Yogyakarta&ftid=0x2e7bba2bebcb0c7f:0x854daae21d9d9724&entry=gps&shh=CAE&lucs=,94297699,94231188,94280568,47071704,94218641,94282134,100813464,94286869&g_st=ic" target="_blank"
+                style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">📍 Gunungkidul</span>
+            <span class="badge-kategori"> Pantai</span></a>
+          </div>
+          <div class="destinasi-card-body">
+            <h5>Pantai Indrayanti</h5>
+            <p>Permata tersembunyi di pesisir selatan Gunungkidul. Pantai berpasir putih bersih dengan air laut jernih yang membentang di antara tebing-tebing karang kokoh. Suasana yang lebih tenang dan restoran tepi pantai yang romantis menjadikannya favorit para pasangan.</p>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-star-fill text-warning"></i> 4.8 / 5.0</span>
+              <span><i class="bi bi-geo-alt"></i> 70 km dari Pusat Kota</span>
+            </div>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-clock"></i> Buka 24 Jam</span>
+              <span><i class="bi bi-ticket"></i> Rp 10.000</span>
+            </div>
+            <a href="kontak.html" class="btn-gold d-block text-center mt-2" style="font-size:0.82rem; padding:0.55rem 1rem;">
+              Tanyakan Paket <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 destinasi-card-item"
+           data-judul="Ratu Boko"
+           data-desc="Kompleks istana kuno di puncak bukit dengan pemandangan panoramik menakjubkan ke Candi Prambanan dan bahkan Gunung Merapi saat cuaca cerah. Sunset terbaik di Yogyakarta."
+           data-kategori="Warisan Budaya"
+           data-wilayah="sleman">
+        <div class="destinasi-card">
+          <div class="destinasi-card-img-wrap">
+            <img src="ASSET/ratu boko.jpg"
+                 alt="Ratu Boko" loading="lazy"
+                 style="object-position: center bottom;" />
+           <a href="https://maps.app.goo.gl/VPmx18eFgAdZgwQB7?g_st=ic" target="_blank"
+                 style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">📍 Sleman</span>
+            <span class="badge-kategori"> Warisan Budaya</span></a>
+          </div>
+          <div class="destinasi-card-body">
+            <h5>Ratu Boko</h5>
+            <p>Reruntuhan kompleks istana kuno yang megah di atas perbukitan dengan ketinggian 196 meter. Menawarkan pemandangan panoramik ke Candi Prambanan di kejauhan dan matahari terbenam yang spektakuler — momen golden hour di sini adalah salah satu yang paling indah di seluruh Yogyakarta.</p>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-star-fill text-warning"></i> 4.7 / 5.0</span>
+              <span><i class="bi bi-geo-alt"></i> 19 km dari Pusat Kota</span>
+            </div>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-clock"></i> Buka 06.00–18.00 WIB</span>
+              <span><i class="bi bi-ticket"></i> Rp 40.000</span>
+            </div>
+            <a href="kontak.html" class="btn-gold d-block text-center mt-2" style="font-size:0.82rem; padding:0.55rem 1rem;">
+              Tanyakan Paket <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+       <div class="col-md-6 col-lg-4 destinasi-card-item"
+           data-judul="Ratu Boko"
+           data-desc="Kompleks istana kuno di puncak bukit dengan pemandangan panoramik menakjubkan ke Candi Prambanan dan bahkan Gunung Merapi saat cuaca cerah. Sunset terbaik di Yogyakarta."
+           data-kategori="Warisan Budaya"
+           data-wilayah="sleman">
+        <div class="destinasi-card">
+          <div class="destinasi-card-img-wrap">
+            <img src="ASSET/obelix.jpg"
+                 alt="Obelix Hills" loading="lazy"
+                 style="object-position: center bottom;" />
+           <a href="https://share.google/yME91TmoRdPhbYB2U" target="_blank"
+                style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">📍 Sleman</span>
+            <span class="badge-kategori"> Alam</span></a>
+          </div>
+          <div class="destinasi-card-body">
+            <h5>Obelix Hills</h5>
+            <p>Obelix Hills merupakan destinasi wisata alam modern di kawasan Prambanan, Yogyakarta, yang menawarkan panorama perbukitan, pemandangan Kota Jogja dari ketinggian, serta sunset yang memukau. Dengan berbagai spot foto instagramable, area kuliner, dan suasana yang nyaman, Obelix Hills menjadi tempat favorit wisatawan untuk menikmati keindahan alam sambil bersantai bersama keluarga, teman, maupun pasangan.</p>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-star-fill text-warning"></i> 4.7 / 5.0</span>
+              <span><i class="bi bi-geo-alt"></i> 22 km dari Pusat Kota</span>
+            </div>
+            <div class="destinasi-meta">
+              <span><i class="bi bi-clock"></i> Buka 09.00 - 21.00 WIB  </span>
+              <span><i class="bi bi-ticket"></i> 30.000 - 50.000</span>
+            </div>
+            <a href="kontak.html" class="btn-gold d-block text-center mt-2" style="font-size:0.82rem; padding:0.55rem 1rem;">
+              Tanyakan Paket <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 destinasi-card-item"
+     data-judul="Pantai Drini"
+     data-desc="Pantai eksotis dengan pulau karang kecil yang membelah area pantai."
+     data-kategori="pantai"
+     data-wilayah="gunungkidul">
+  <div class="destinasi-card">
+    <div class="destinasi-card-img-wrap">
+      <img src="ASSET/pantai drini.jpg" alt="Pantai Drini" loading="lazy" />
+      <a href="https://maps.app.goo.gl/qd2zhn3wfpt7uHX56" target="_blank"
+                 style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">📍 Gunung Kidul</span>
+            <span class="badge-kategori"> Pantai</span></a>
+    </div>
+    <div class="destinasi-card-body">
+      <h5>Pantai Drini</h5>
+      <p>Pantai Drini merupakan salah satu pantai terindah di Gunungkidul yang terkenal dengan pasir putih bersih, air laut jernih, dan pulau karang kecil yang membelah kawasan pantai. Keunikan tersebut membuat Pantai Drini memiliki dua karakter ombak yang berbeda, yaitu area yang tenang untuk bermain air dan area dengan ombak yang lebih besar menghadap Samudra Hindia. Selain menikmati panorama alam yang memukau, pengunjung juga dapat menikmati kuliner seafood segar, berfoto di atas bukit karang, serta menyaksikan pemandangan matahari terbenam yang menawan.</p>
+      <div class="destinasi-meta">
+        <span><i class="bi bi-star-fill text-warning"></i> 4.8 / 5.0</span>
+        <span><i class="bi bi-geo-alt"></i> 65 km dari Pusat Kota</span>
+      </div>
+      <div class="destinasi-meta">
+        <span><i class="bi bi-clock"></i> Buka 24 Jam</span>
+        <span><i class="bi bi-ticket"></i> Rp10.000</span>
+      </div>
+      <a href="kontak.html" class="btn-gold d-block text-center mt-2" style="font-size:0.82rem; padding:0.55rem 1rem;">
+              Tanyakan Paket <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+    </div>
+  </div>
+</div>
+<div class="col-md-6 col-lg-4 destinasi-card-item"
+     data-judul="Malioboro"
+     data-desc="Jalan paling ikonik di Yogyakarta yang menjadi pusat wisata, budaya, dan kuliner."
+     data-kategori="sejarah"
+     data-wilayah="kota jogja">
+  <div class="destinasi-card">
+    <div class="destinasi-card-img-wrap">
+      <img src="ASSET/malioboro.jpg" alt="Malioboro" loading="lazy" />
+        <a href="https://share.google/oRq9l8xrnUBf3H0CH" target="_blank"
+                style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">📍 Kota Jogja</span>
+            <span class="badge-kategori"> Warisan Bu</span></a>
+      </a>
+    </div>
+    <div class="destinasi-card-body">
+      <h5>Malioboro</h5>
+      <p>Malioboro merupakan kawasan wisata paling ikonik di Yogyakarta yang menjadi pusat aktivitas budaya, kuliner, dan belanja. Jalan legendaris ini menawarkan suasana khas Jogja dengan deretan toko oleh-oleh, pedagang kaki lima, seniman jalanan, serta bangunan bersejarah yang menarik untuk dijelajahi. Pada malam hari, Malioboro semakin hidup dengan gemerlap lampu kota, pertunjukan musik, dan berbagai kuliner khas yang menjadi daya tarik wisatawan dari berbagai daerah.</p>    
+      <div class="destinasi-meta">
+        <span><i class="bi bi-star-fill text-warning"></i> 4.8 / 5.0</span>
+        <span><i class="bi bi-geo-alt"></i> Pusat Kota</span>
+      </div>
+      <div class="destinasi-meta">
+        <span><i class="bi bi-clock"></i> Buka 24 Jam</span>
+        <span><i class="bi bi-ticket"></i> Gratis</span>
+      </div>
+      <a href="kontak.html" class="btn-gold d-block text-center mt-2" style="font-size:0.82rem; padding:0.55rem 1rem;">
+              Tanyakan Paket <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+    </div>
+  </div>
+</div>
+<div class="col-md-6 col-lg-4 destinasi-card-item"
+     data-judul="Kebun Buah Mangunan"
+     data-desc="Destinasi wisata alam di Bantul yang menawarkan panorama perbukitan, lautan kabut, dan gardu pandang dengan pemandangan menakjubkan."
+     data-kategori="alam"
+     data-wilayah="bantul">
+  <div class="destinasi-card">
+    <div class="destinasi-card-img-wrap">
+      <img src="ASSET/mangunan.jpg"
+           alt="Kebun Buah Mangunan"
+           loading="lazy" />
+
+      <a href="https://maps.app.goo.gl/ryJLsAGgDC8VmM5TA"
+         target="_blank"
+           style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">📍 Bantul</span>
+        <span class="badge-kategori"> Alam</span>
+      </a>
+    </div>
+
+    <div class="destinasi-card-body">
+      <h5>Kebun Buah Mangunan</h5>
+
+      <p>
+        Kebun Buah Mangunan merupakan destinasi wisata alam populer di Bantul yang
+        terkenal dengan panorama perbukitan hijau dan pemandangan Sungai Oya dari
+        ketinggian. Tempat ini sering dijuluki sebagai "Negeri di Atas Awan"
+        karena keindahan kabut yang menyelimuti lembah pada pagi hari. Selain
+        menikmati udara segar dan panorama alam yang memukau, pengunjung juga
+        dapat berburu foto di berbagai gardu pandang yang menghadap langsung ke
+        hamparan perbukitan yang indah.
+      </p>
+
+      <div class="destinasi-meta">
+        <span><i class="bi bi-star-fill text-warning"></i> 4.7 / 5.0</span>
+        <span><i class="bi bi-geo-alt"></i> 23 km dari Pusat Kota</span>
+      </div>
+
+      <div class="destinasi-meta">
+        <span><i class="bi bi-clock"></i> 05.00 - 18.00 WIB</span>
+        <span><i class="bi bi-ticket"></i> Rp7.000</span>
+      </div>
+
+      <a href="kontak.html"
+         class="btn-gold d-block text-center mt-2"
+         style="font-size:0.82rem; padding:0.55rem 1rem;">
+        Tanyakan Paket
+        <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="col-md-6 col-lg-4 destinasi-card-item"
+     data-judul="Goa Jomblang"
+     data-desc="Goa vertikal terkenal di Gunungkidul yang menawarkan fenomena Cahaya Surga dan petualangan menjelajahi hutan purba bawah tanah."
+     data-kategori="alam"
+     data-wilayah="gunungkidul">
+  <div class="destinasi-card">
+    <div class="destinasi-card-img-wrap">
+      <img src="ASSET/Goa Jomblang - Jogjakarta (1).jpg"
+           alt="Goa Jomblang"
+           loading="lazy"
+           style="object-position: center center;" />
+
+      <a href="https://maps.app.goo.gl/UKSgtsapog1UrQfW7"
+         target="_blank"
+           style="text-decoration: none;"> 
+                <span class="badge-wilayah badge-kota-jogja">📍 Gunungkidul</span>
+        <span class="badge-kategori"> Goa</span>
+        
+      </a>
+    </div>
+
+    <div class="destinasi-card-body">
+      <h5>Goa Jomblang</h5>
+
+      <p>
+        Goa Jomblang merupakan salah satu destinasi wisata alam paling unik di
+        Yogyakarta yang terkenal dengan fenomena "Cahaya Surga" atau Heaven's Light.
+        Pengunjung akan turun menggunakan tali ke dalam goa vertikal sedalam sekitar
+        60 meter sebelum menjelajahi lorong bawah tanah yang dipenuhi keindahan
+        alam. Sinar matahari yang masuk melalui celah goa menciptakan pemandangan
+        spektakuler yang menjadi daya tarik utama wisatawan dari berbagai daerah
+        maupun mancanegara.
+      </p>
+
+      <div class="destinasi-meta">
+        <span><i class="bi bi-star-fill text-warning"></i> 4.8 / 5.0</span>
+        <span><i class="bi bi-geo-alt"></i> 50 km dari Pusat Kota</span>
+      </div>
+
+      <div class="destinasi-meta">
+        <span><i class="bi bi-clock"></i> 08.00 - 14.00 WIB</span>
+        <span><i class="bi bi-ticket"></i> Rp500.000</span>
+      </div>
+
+      <a href="kontak.html"
+         class="btn-gold d-block text-center mt-2"
+         style="font-size:0.82rem; padding:0.55rem 1rem;">
+        Tanyakan Paket
+        <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="col-md-6 col-lg-4 destinasi-card-item"
+     data-judul="Gembira Loka Zoo"
+     data-desc="Kebun binatang terbesar di Yogyakarta yang menjadi destinasi edukasi dan rekreasi keluarga dengan koleksi satwa yang beragam."
+     data-kategori="edukasi"
+     data-wilayah="kota jogja">
+  <div class="destinasi-card">
+    <div class="destinasi-card-img-wrap">
+      <img src="ASSET/gembira loka.jpg"
+           alt="Gembira Loka Zoo"
+           loading="lazy"
+           style="object-position: center center;" />
+
+      <a href="https://maps.app.goo.gl/EPWFFsxR1qiYPGNQ6"
+         target="_blank"
+         style="text-decoration:none;">
+        <span class="badge-wilayah badge-kota-jogja">📍 Kota Jogja</span>
+        <span class="badge-kategori"> Edukasi</span>
+      </a>
+    </div>
+
+    <div class="destinasi-card-body">
+      <h5>Gembira Loka Zoo</h5>
+
+      <p>
+        Gembira Loka Zoo merupakan kebun binatang terbesar di Yogyakarta yang
+        menawarkan pengalaman wisata edukatif dan rekreatif bagi seluruh anggota
+        keluarga. Dengan koleksi ratusan spesies satwa dari berbagai belahan dunia,
+        pengunjung dapat mengenal lebih dekat kehidupan hewan sambil menikmati
+        berbagai wahana menarik seperti perahu katamaran, kereta keliling, dan
+        area interaksi satwa. Suasana yang asri dan fasilitas yang lengkap menjadikan
+        Gembira Loka Zoo sebagai salah satu destinasi favorit di Yogyakarta.
+      </p>
+
+      <div class="destinasi-meta">
+        <span><i class="bi bi-star-fill text-warning"></i> 4.6 / 5.0</span>
+        <span><i class="bi bi-geo-alt"></i> 4 km dari Pusat Kota</span>
+      </div>
+
+      <div class="destinasi-meta">
+        <span><i class="bi bi-clock"></i> 08.00 - 16.00 WIB</span>
+        <span><i class="bi bi-ticket"></i> Rp75.000</span>
+      </div>
+
+      <a href="kontak.html"
+         class="btn-gold d-block text-center mt-2"
+         style="font-size:0.82rem; padding:0.55rem 1rem;">
+        Tanyakan Paket
+        <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</div>
+
+    </div>
+    <div class="row mt-5 g-4">
+      <div class="col-12">
+        <div style="background: linear-gradient(135deg, rgba(74,124,89,0.08), rgba(74,124,89,0.03)); border: 1px solid rgba(74,124,89,0.25); border-radius: var(--radius-lg); padding: 2rem;">
+          <h4 style="font-size:1.15rem; color:var(--cokelat); margin-bottom:1.2rem;">
+            <i class="bi bi-lightbulb-fill me-2" style="color:var(--gold);"></i> Tips Wisata Yogyakarta
+          </h4>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div style="font-size:0.85rem; color:var(--teks-sedang); line-height:1.7;">
+                <strong style="color:var(--cokelat);">🕐 Waktu Terbaik Berkunjung</strong><br />
+                Datanglah di pagi hari (sebelum pukul 09.00) untuk menghindari keramaian di destinasi populer seperti Prambanan dan Keraton. Musim kemarau (Mei–Oktober) adalah waktu ideal untuk wisata alam.
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div style="font-size:0.85rem; color:var(--teks-sedang); line-height:1.7;">
+                <strong style="color:var(--cokelat);">🚗 Tips Transportasi</strong><br />
+                Sewa motor atau mobil sangat direkomendasikan untuk destinasi di luar kota. Untuk wisata kota, Trans Jogja adalah pilihan terjangkau. Ojek online juga tersedia di seluruh penjuru Yogyakarta.
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div style="font-size:0.85rem; color:var(--teks-sedang); line-height:1.7;">
+                <strong style="color:var(--cokelat);">💡 Etika Kunjungan</strong><br />
+                Kenakan pakaian sopan saat mengunjungi Keraton, candi, dan tempat ibadah. Selalu minta izin sebelum memotret penduduk lokal. Jagalah kebersihan dan tidak merusak lingkungan.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<footer class="footer-main">
+  <div class="container">
+    <div class="row g-5 mb-2">
+      <div class="col-lg-4 col-md-6">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span style="font-size:1.8rem;"></span>
+          <span class="footer-brand-text">Wonderful <span>Yogyakarta</span></span>
+        </div>
+        <p class="footer-desc">Portal wisata resmi Daerah Istimewa Yogyakarta. Kami hadir untuk membantu Anda merencanakan perjalanan terbaik ke kota budaya yang paling dicintai di Indonesia.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/wonderful_yogyakarta_?igsh=MTg1NTcydzQxZTJ4ZQ==" class="social-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://youtube.com/@wonderfulyogyakarta?si=-C_2fCobTVifajEl" class="social-btn" title="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="https://wa.me/6285709490675" class="social-btn" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="col-lg-4 col-md-6 col-6">
+        <h6 class="footer-heading">Destinasi Populer</h6>
+        <ul class="footer-links">
+          <li><a href="destinasi.html">Candi Prambanan</a></li>
+          <li><a href="destinasi.html">Pantai Parangtritis</a></li>
+          <li><a href="destinasi.html">Keraton Jogja</a></li>
+          <li><a href="destinasi.html">Tebing Breksi</a></li>
+          <li><a href="destinasi.html">Goa Pindul</a></li>
+          <li><a href="destinasi.html">Hutan Pinus Mangunan</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <h6 class="footer-heading">Informasi Kontak</h6>
+        <ul class="footer-links">
+          <li style="color:rgba(255,255,255,0.65); font-size:0.85rem; margin-bottom:0.7rem;">
+            <i class="bi bi-geo-alt me-2" style="color:var(--gold-light);"></i>
+            Jl. Tambakboyo Dero No. 70, Gedunghijau, Yogyakarta 55283, DIY, Indonesia
+          </li>
+          <li style="color:rgba(255,255,255,0.65); font-size:0.85rem; margin-bottom:0.7rem;">
+            <i class="bi bi-telephone me-2" style="color:var(--gold-light);"></i>
+            0857 0949 0675
+          </li>
+          <li style="color:rgba(255,255,255,0.65); font-size:0.85rem; margin-bottom:0.7rem;">
+            <i class="bi bi-envelope me-2" style="color:var(--gold-light);"></i>
+            wonderfulyogyakarta17@gmail.com
+          </li>
+          <li style="color:rgba(255,255,255,0.65); font-size:0.85rem;">
+            <i class="bi bi-clock me-2" style="color:var(--gold-light);"></i>
+            Senin–Minggu, 08.00–17.00 WIB 
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <p>© 2026 Wonderful Yogyakarta. All rights reserved. Dibuat untuk Tugas Akhir Pengenalan Perancangan Web.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Kembali ke atas"><i class="bi bi-chevron-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

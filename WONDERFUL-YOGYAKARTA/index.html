@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wonderful Yogyakarta — Panduan Wisata Resmi Daerah Istimewa Yogyakarta. Temukan keindahan budaya, alam, dan kuliner Jogja." />
+  <title>Beranda — Wonderful Yogyakarta</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-wonderjogja fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <span style="font-size:1.5rem;"></span>
+      <span class="navbar-brand-text">Wonderful <span>Yogyakarta</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+      aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html"><i class="bi bi-house-door me-1"></i>Beranda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="destinasi.html"><i class="bi bi-map me-1"></i>Destinasi</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="paket-wisata.html"><i class="bi bi-bag-check me-1"></i>Paket Wisata</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="galeri-video.html"><i class="bi bi-camera-video me-1"></i>Galeri Video</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="kontak.html"><i class="bi bi-envelope me-1"></i>Kontak</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<section id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5500">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <div class="hero-slide hero-slide-1">
+        <div class="container">
+          <div class="hero-content">
+            <span class="hero-eyebrow">✦ Daerah Istimewa Yogyakarta</span>
+            <h1 class="hero-title fade-in-up">Malioboro,<br /><em>Jiwa yang Tak<br />Pernah Tidur</em></h1>
+            <p class="hero-desc fade-in-up delay-2">Berjalan di sepanjang trotoar Malioboro, rasakan denyut budaya Jawa yang hidup dalam setiap sudut, setiap pedagang, dan setiap alunan musik angklung yang memenuhi udara malam.</p>
+            <div class="d-flex flex-wrap gap-3 fade-in-up delay-3">
+              <a href="destinasi.html" class="btn-gold">Jelajahi Destinasi <i class="bi bi-arrow-right ms-1"></i></a>
+              <a href="paket-wisata.html" class="btn-outline-gold">Lihat Paket Tour</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <div class="hero-slide hero-slide-2">
+        <div class="container">
+          <div class="hero-content">
+            <span class="hero-eyebrow">✦ Alam & Petualangan Jogja</span>
+            <h1 class="hero-title">Merapi,<br /><em>Sang Penjaga<br />Abadi Jogja</em></h1>
+            <p class="hero-desc">Gunung Merapi berdiri gagah menjaga kota Yogyakarta dengan keagungannya. Saksikan sunrise spektakuler dari puncaknya, atau ikuti jeep tour mendebarkan menembus medan bekas lahar dinginnya.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="destinasi.html" class="btn-gold">Jelajahi Destinasi <i class="bi bi-arrow-right ms-1"></i></a>
+              <a href="paket-wisata.html" class="btn-outline-gold">Lihat Paket Tour</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <div class="hero-slide hero-slide-3">
+        <div class="container">
+          <div class="hero-content">
+            <span class="hero-eyebrow">✦ Warisan Budaya Dunia</span>
+            <h1 class="hero-title">Prambanan,<br /><em>Mahkota Candi<br />Nusantara</em></h1>
+            <p class="hero-desc">Kompleks candi Hindu terbesar di Indonesia ini merupakan mahakarya arsitektur abad ke-9 yang diakui UNESCO sebagai Warisan Budaya Dunia. Sebuah simfoni batu yang mencengangkan.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="destinasi.html" class="btn-gold">Jelajahi Destinasi <i class="bi bi-arrow-right ms-1"></i></a>
+              <a href="paket-wisata.html" class="btn-outline-gold">Lihat Paket Tour</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+    <span class="visually-hidden">Sebelumnya</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+    <span class="visually-hidden">Berikutnya</span>
+  </button>
+</section>
+<section class="stats-section">
+  <div class="container">
+    <div class="row align-items-center justify-content-center g-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number">
+            <span class="stat-counter" data-target="11200000" data-suffix="+" data-prefix="">0</span>
+          </div>
+          <div class="stat-label">Wisatawan / Tahun</div>
+        </div>
+      </div>
+      <div class="d-none d-md-block col-md-auto"><div class="stat-divider"></div></div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number">
+            <span class="stat-counter" data-target="250" data-suffix="+" data-prefix="">0</span>
+          </div>
+          <div class="stat-label">Destinasi Wisata</div>
+        </div>
+      </div>
+      <div class="d-none d-md-block col-md-auto"><div class="stat-divider"></div></div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-number">
+            <span class="stat-counter" data-target="5" data-suffix=" Kab/Kota" data-prefix="">0</span>
+          </div>
+          <div class="stat-label">Wilayah Administratif</div>
+        </div>
+      </div>
+      <div class="d-none d-md-block col-md-auto"><div class="stat-divider"></div></div>
+      <div class="col-6 col-md-2">
+        <div class="stat-item">
+          <div class="stat-number">
+            <span class="stat-counter" data-target="84" data-suffix="%" data-prefix="">0</span>
+          </div>
+          <div class="stat-label">Kepuasan Wisatawan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-padding bg-krem">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="sejarah-img-wrap">
+          <img src="ASSET/tugu jogja.jpg"
+               alt="Keraton Ngayogyakarta Hadiningrat" loading="lazy" />
+          <div class="sejarah-img-badge">
+            <span class="badge-num">1755</span>
+            <span class="badge-text">Tahun Berdiri<br />Kesultanan</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="section-tag">✦ Sejarah & Budaya</span>
+        <h2 class="section-title">Yogyakarta,<br />Kota yang Dijaga<br />oleh Sejarah</h2>
+        <div class="divider-gold"></div>
+        <p style="color:var(--teks-sedang); font-size:0.95rem; line-height:1.85; margin-bottom:1rem;">
+          Daerah Istimewa Yogyakarta adalah sebuah daerah otonom setingkat provinsi di Indonesia yang merupakan penerus Kesultanan Ngayogyakarta Hadiningrat. Didirikan oleh Sri Sultan Hamengkubuwono I pada 13 Februari 1755 melalui Perjanjian Giyanti, Yogyakarta telah menjadi pusat kebudayaan Jawa yang tak tertandingi selama berabad-abad.
+        </p>
+        <p style="color:var(--teks-sedang); font-size:0.95rem; line-height:1.85; margin-bottom:1.5rem;">
+          Kota ini menyimpan warisan budaya yang luar biasa kaya: dari tradisi Batik Keraton yang adiluhung, pertunjukan Wayang Kulit yang magis, tarian Sendratari Ramayana yang agung, hingga kuliner legendaris seperti Gudeg dan Kopi Joss yang tak pernah lekang oleh zaman. Yogyakarta juga dikenal sebagai Kota Pelajar, rumah bagi salah satu universitas tertua dan terprestisius di Indonesia, menjadikannya kota yang unik — tempat tradisi kuno berdampingan harmonis dengan semangat kaum muda yang dinamis.
+        </p>
+        <div class="row g-3 mb-2">
+          <div class="col-6">
+            <div style="background:var(--putih); border-radius:var(--radius-sm); padding:1rem; border:1px solid rgba(201,168,76,0.18);">
+              <div style="font-size:1.4rem; margin-bottom:0.3rem;"></div>
+              <div style="font-weight:700; font-size:0.88rem; color:var(--cokelat);">Warisan UNESCO</div>
+              <div style="font-size:0.78rem; color:var(--teks-muda);">Candi Prambanan & Borobudur</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:var(--putih); border-radius:var(--radius-sm); padding:1rem; border:1px solid rgba(201,168,76,0.18);">
+              <div style="font-size:1.4rem; margin-bottom:0.3rem;"></div>
+              <div style="font-weight:700; font-size:0.88rem; color:var(--cokelat);">Budaya Hidup</div>
+              <div style="font-size:0.78rem; color:var(--teks-muda);">Batik, Wayang, & Gamelan</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:var(--putih); border-radius:var(--radius-sm); padding:1rem; border:1px solid rgba(201,168,76,0.18);">
+              <div style="font-size:1.4rem; margin-bottom:0.3rem;"></div>
+              <div style="font-weight:700; font-size:0.88rem; color:var(--cokelat);">Surga Kuliner</div>
+              <div style="font-size:0.78rem; color:var(--teks-muda);">Gudeg, Bakpia & Wedang Ronde</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:var(--putih); border-radius:var(--radius-sm); padding:1rem; border:1px solid rgba(201,168,76,0.18);">
+              <div style="font-size:1.4rem; margin-bottom:0.3rem;"></div>
+              <div style="font-weight:700; font-size:0.88rem; color:var(--cokelat);">Kota Pelajar</div>
+              <div style="font-size:0.78rem; color:var(--teks-muda);">40+ Perguruan Tinggi</div>
+            </div>
+          </div>
+        </div>
+        <a href="destinasi.html" class="btn-gold mt-3 d-inline-block">
+          Mulai Eksplorasi <i class="bi bi-compass ms-1"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-padding bg-krem-dark">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">✦ Mengapa Memilih Jogja</span>
+      <h2 class="section-title">Enam Daya Tarik Utama<br /> Kota Gudeg</h2>
+      <div class="divider-gold center"></div>
+      <p class="section-subtitle mx-auto">Yogyakarta menawarkan pengalaman wisata yang tak tertandingi, memadukan kekayaan alam, budaya, dan keramahan warganya.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">🏛️</div>
+          <h5>Warisan Arsitektur Megah</h5>
+          <p>Candi Prambanan, Candi Ratu Boko, dan kompleks Keraton Ngayogyakarta Hadiningrat adalah mahakarya arsitektur yang menembus zaman, menjadi saksi bisu kejayaan peradaban Jawa.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">🌋</div>
+          <h5>Alam yang Dramatis</h5>
+          <p>Dari puncak Gunung Merapi yang angker hingga tebing-tebing karst Gunungkidul yang memukau, hamparan sawah berteras di Kulon Progo, dan pantai selatan yang liar dan bertenaga.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h5>Seni & Kerajinan Kelas Dunia</h5>
+          <p>Batik Yogyakarta telah diakui UNESCO sebagai Warisan Budaya Tak Benda. Jalan Malioboro dan kawasan Kasongan menjadi surga bagi pemburu karya seni dan kerajinan tangan otentik.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">🍜</div>
+          <h5>Surga Kuliner Otentik</h5>
+          <p>Gudeg Bu Tjitro, Sate Klathak Pak Pong, Angkringan Lik Man di dekat Stasiun Tugu — setiap sudut kota menyimpan cita rasa legendaris yang memuaskan setiap selera dan kantong.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">😊</div>
+          <h5>Keramahan Warga Lokal</h5>
+          <p>Filosofi hidup "Hamemayu Hayuning Bawana" — menjaga keindahan dunia — tertanam dalam diri setiap warga Jogja. Senyum tulus dan keramahan tangan terbuka selalu menyambut setiap tamu.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">🌃</div>
+          <h5>Kehidupan Malam yang Hidup</h5>
+          <p>Kawasan Prawirotaman, Jalan Malioboro malam hari, hingga berbagai kafe vintage dan bar live music di seluruh penjuru kota menawarkan pengalaman malam yang tak terlupakan.</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5">
+      <a href="destinasi.html" class="btn-gold">Lihat Semua Destinasi <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </div>
+</section>
+<section class="section-padding bg-krem">
+  <div class="container">
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-7">
+        <span class="section-tag">✦ Destinasi Pilihan Editor</span>
+        <h2 class="section-title">Tempat-Tempat yang<br />Wajib Anda Kunjungi</h2>
+        <div class="divider-gold"></div>
+      </div>
+      <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+        <a href="destinasi.html" class="btn-outline-gold">Lihat Semua Katalog <i class="bi bi-grid ms-1"></i></a>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <a href="destinasi.html" style="display:block; text-decoration:none;">
+          <div class="destinasi-card">
+            <div class="destinasi-card-img-wrap">
+              <img src="ASSET/prambanan.jpg"
+                   alt="Candi Prambanan" loading="lazy" />
+              <span class="badge-wilayah badge-kota-jogja">Sleman</span>
+              <span class="badge-kategori"> Warisan Budaya</span>
+            </div>
+            <div class="destinasi-card-body">
+              <h5>Candi Prambanan</h5>
+              <p>Kompleks candi Hindu terbesar di Indonesia, mahakarya abad ke-9 yang diakui UNESCO. Kemegahannya akan membuatmu berdecak kagum.</p>
+              <div class="destinasi-meta">
+                <span><i class="bi bi-star-fill text-warning"></i> 4.9</span>
+                <span><i class="bi bi-geo-alt"></i> 17 km dari Pusat Kota</span>
+              </div>
+              <span class="btn-gold" style="font-size:0.82rem; padding:0.5rem 1.2rem;">Lihat Detail</span>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="destinasi.html" style="display:block; text-decoration:none;">
+          <div class="destinasi-card">
+            <div class="destinasi-card-img-wrap">
+              <img src="ASSET/malioboro.jpg"
+                   alt="Malioboro Night" loading="lazy" />
+              <span class="badge-wilayah badge-kota-jogja">Kota Jogja</span>
+              <span class="badge-kategori"> Belanja</span>
+            </div>
+            <div class="destinasi-card-body">
+              <h5>Jalan Malioboro</h5>
+              <p>Ikon wisata Yogyakarta yang tak pernah tidur. Pusat perbelanjaan oleh-oleh, kuliner kaki lima, dan pertunjukan seni jalanan yang meriah setiap malam.</p>
+              <div class="destinasi-meta">
+                <span><i class="bi bi-star-fill text-warning"></i> 4.8</span>
+                <span><i class="bi bi-geo-alt"></i> Pusat Kota</span>
+              </div>
+              <span class="btn-gold" style="font-size:0.82rem; padding:0.5rem 1.2rem;">Lihat Detail</span>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="destinasi.html" style="display:block; text-decoration:none;">
+          <div class="destinasi-card">
+            <div class="destinasi-card-img-wrap">
+              <img src="ASSET/pantai parangtritis.jpg"
+                   alt="Pantai Parangtritis" loading="lazy" />
+              <span class="badge-wilayah badge-kota-jogja">Bantul</span>
+              <span class="badge-kategori"> Pantai</span>
+            </div>
+            <div class="destinasi-card-body">
+              <h5>Pantai Parangtritis</h5>
+              <p>Pantai mistis Laut Selatan yang tersohor dengan ombak besar, sunset dramatis, dan legenda Nyi Roro Kidul yang telah melegenda lintas generasi.</p>
+              <div class="destinasi-meta">
+                <span><i class="bi bi-star-fill text-warning"></i> 4.7</span>
+                <span><i class="bi bi-geo-alt"></i> 27 km dari Pusat Kota</span>
+              </div>
+              <span class="btn-gold" style="font-size:0.82rem; padding:0.5rem 1.2rem;">Lihat Detail</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-padding testi-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">✦ Suara Wisatawan Dunia</span>
+      <h2 class="section-title">Mereka Berbicara<br />Tentang Jogja</h2>
+      <div class="divider-gold center"></div>
+      <p class="section-subtitle mx-auto">Ribuan wisatawan mancanegara datang dan pergi, namun mereka semua meninggalkan cerita yang sama — Yogyakarta selalu membekas di hati.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <p class="testi-text">The Most Iconic Street in Jogjakarta.. banyak toko, tempat makan, jajanan, dan kenangan (uhuk..) ya pokonya segala ada deh di Jalan ini, dan ga tau kenapa kalau ke Jogjakarta terus ga kesini itu pasti rasanya "ANEH" 🤣 mau jajan, sekedar jalan², naik beca/andong, mau foto² narsis ama forografer, sagala ada pokonya.. hehehe …</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="ASSET/profile.jpeg" alt="Sophie Laurent" class="testi-avatar" />
+            <div>
+              <div class="testi-name">Dewangga Anggara</div>
+              <div class="testi-origin">Malioboro, Yogyakarta — Februari 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <p class="testi-text">datang ke obelix enaknya hari biasa dan bukan musim liburan, karena bisa leluasa menikmati tempatnya dan bisa bebas foto-foto tanpa antri yang lama. datang ke obelix kemarin sore, jadi cuaca lagi adem ga terik juga cuman sayang nya sunset ga terlihat. tapi worth it untuk dikunjungi</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="ASSET/profile.jpeg" alt="James Whitfield" class="testi-avatar" />
+            <div>
+              <div class="testi-name">Ishma Yunisa</div>
+              <div class="testi-origin">Obelix Sea View, Yogyakarta — April 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+          </div>
+          <p class="testi-text">Sangat menikmati hiruk pikuk Jalan Prawirotaman. Banyak toko seni dan kerajinan, kafe dengan musik live di malam hari, kafe lainnya, toko gelato ikonik, dan banyak lagi.</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="ASSET/profile.jpeg" alt="Yuki Tanaka" class="testi-avatar" />
+            <div>
+              <div class="testi-name">Yuki Tanaka</div>
+              <div class="testi-origin">Prawirotaman, Yogyakarta — Mei 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <p class="testi-text">Saya berkunjung ke Candi Prambanan dan jujur tempat ini bikin kagum. Begitu masuk area candi, langsung terasa megahnya bangunan bangunan candi yang berdiri tinggi dan kokoh. Suasananya tenang, luas, dan bikin kita pelan pelan jalan sambil menikmati setiap sudutnya.
+Area kompleksnya besar dan tertata rapi, jadi enak buat jalan santai tanpa terburu buru. Detail relief di dinding candi juga luar biasa. Kalau diperhatikan satu satu, kelihatan betapa serius dan detailnya proses pembuatannya. Rasanya seperti sedang melihat langsung sejarah yang masih hidup sampai sekarang.</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="ASSET/profile.jpeg" alt="Hans Mueller" class="testi-avatar" />
+            <div>
+              <div class="testi-name">Putri Ayunda</div>
+              <div class="testi-origin">Candi Prambanan, Yogyakarta — Februari 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <p class="testi-text">Hutan pinus mangunan tempat yang indah tertata rapi dan asri nuansa pinus, gajauh juga dari pusat kota jogja, rekomen banget buat jadi salah satu list wisata yang kebetulan berkunjung ke Jogja.</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="ASSET/profile.jpeg" alt="Priya Sharma" class="testi-avatar" />
+            <div>
+              <div class="testi-name">Rahmania faulani</div>
+              <div class="testi-origin">Hutan Pinus Mangunan, Yogyakarta — Maret 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <p class="testi-text">perjalanan menuju gua jombang memang sempit dan berbatu, tapi worth to visit banget gua Jomblang ini.
+buat yang mau kesini, harus siap baju ganti, pakaian yang nyaman, dan harus siap kotor karena di dalam gua berlumpur, apalagi saat musim hujan.
+kalau saya lbh nyaman pakai kaos kaki karena akan pakai boots.
+guide nya sangat ramah, mau bantu ambil foto dan sudah jelas tau spot yang bagus nya dimana aja.</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="ASSET/profile.jpeg" alt="Carlos Mendez" class="testi-avatar" />
+            <div>
+              <div class="testi-name">Carista C</div>
+              <div class="testi-origin">Goa Jomblang, Yogyakarta — Juli 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-5">
+      <div class="col-12">
+        <div style="background: linear-gradient(135deg, var(--cokelat) 0%, var(--cokelat-mid) 100%); border-radius: var(--radius-lg); padding: 3rem 2.5rem; text-align:center; position:relative; overflow:hidden;">
+          <div style="position:absolute; inset:0; background-image: url(data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23C9A84C%22%20fill-opacity%3D%220.06%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E); pointer-events:none;"></div>
+          <div style="position:relative; z-index:1;">
+            <span style="font-size:2.5rem;">🏛️</span>
+            <h3 style="font-family:var(--font-display); color:var(--putih); font-size:clamp(1.5rem, 3.5vw, 2.2rem); margin: 0.8rem 0;">
+              Siap untuk Petualangan <em style="color:var(--gold-light);">Tak Terlupakan?</em>
+            </h3>
+            <p style="color:rgba(255,255,255,0.75); font-size:0.95rem; max-width:520px; margin: 0 auto 1.8rem;">
+              Tim kami siap merancang perjalanan wisata Yogyakarta yang sempurna sesuai impian dan anggaran Anda.
+            </p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+              <a href="paket-wisata.html" class="btn-gold">Pilih Paket Wisata <i class="bi bi-arrow-right ms-1"></i></a>
+              <a href="kontak.html" class="btn-outline-gold">Konsultasi Gratis</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer-main">
+  <div class="container">
+    <div class="row g-5 mb-2">
+      <div class="col-lg-4 col-md-6">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span style="font-size:1.8rem;"></span>
+          <span class="footer-brand-text">Wonderful <span>Yogyakarta</span></span>
+        </div>
+        <p class="footer-desc">Portal wisata resmi Daerah Istimewa Yogyakarta. Kami hadir untuk membantu Anda merencanakan perjalanan terbaik ke kota budaya yang paling dicintai di Indonesia.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/wonderful_yogyakarta_?igsh=MTg1NTcydzQxZTJ4ZQ==" class="social-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://youtube.com/@wonderfulyogyakarta?si=-C_2fCobTVifajEl" class="social-btn" title="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="https://wa.me/6285709490675" class="social-btn" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="col-lg-4 col-md-6 col-6">
+        <h6 class="footer-heading">Destinasi Populer</h6>
+        <ul class="footer-links">
+          <li><a href="destinasi.html">Candi Prambanan</a></li>
+          <li><a href="destinasi.html">Pantai Parangtritis</a></li>
+          <li><a href="destinasi.html">Keraton Jogja</a></li>
+          <li><a href="destinasi.html">Tebing Breksi</a></li>
+          <li><a href="destinasi.html">Goa Pindul</a></li>
+          <li><a href="destinasi.html">Hutan Pinus Mangunan</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <h6 class="footer-heading">Informasi Kontak</h6>
+        <ul class="footer-links">
+          <li style="color:rgba(255,255,255,0.65); font-size:0.85rem; margin-bottom:0.7rem;">
+            <i class="bi bi-geo-alt me-2" style="color:var(--gold-light);"></i>
+            Jl. Tambakboyo Dero No. 70, Gedunghijau, Yogyakarta 55283, DIY, Indonesia
+          </li>
+          <li style="color:rgba(255,255,255,0.65); font-size:0.85rem; margin-bottom:0.7rem;">
+            <i class="bi bi-telephone me-2" style="color:var(--gold-light);"></i>
+            0857 0949 0675
+          </li>
+          <li style="color:rgba(255,255,255,0.65); font-size:0.85rem; margin-bottom:0.7rem;">
+            <i class="bi bi-envelope me-2" style="color:var(--gold-light);"></i>
+            wonderfulyogyakarta17@gmail.com
+          </li>
+          <li style="color:rgba(255,255,255,0.65); font-size:0.85rem;">
+            <i class="bi bi-clock me-2" style="color:var(--gold-light);"></i>
+            Senin–Minggu, 08.00–17.00 WIB 
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <p>© 2026 Wonderful Yogyakarta. All rights reserved. Dibuat untuk Tugas Akhir Pengenalan Perancangan Web.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<button id="backToTop" aria-label="Kembali ke atas">
+  <i class="bi bi-chevron-up"></i>
+</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
